@@ -5,8 +5,21 @@
     overflow-y: auto;
     display: flex;
     flex-direction: column;
-    padding: 4rem 2rem;
     background-color: #0e0e0e;
+
+    // How much of the footer shows before scrolling: its title and the first line of
+    // the text (padding 1.6 + title 2.4 + gap 0.8 + line 2.1), so it reads on as you scroll.
+    --landing-peek: calc(6.9rem + env(safe-area-inset-bottom));
+
+    &__screen {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+        box-sizing: border-box;
+        min-height: calc(100% - var(--landing-peek));
+        padding: 4rem 2rem 1.6rem;
+    }
 
     // Under the digits (next in the page). Fixed, so it still fills the screen when
     // a short one scrolls this page.
@@ -264,6 +277,7 @@
         flex-shrink: 0;
         align-self: center;
         margin-top: 2.4rem;
+        margin-bottom: env(safe-area-inset-bottom);
         padding: 0.3rem 0.8rem;
         // Same backdrop approach as the badge: at narrow widths this link falls past
         // the vignette's transparent stop into clear rain (measured 2.52:1 at 381px,
@@ -282,17 +296,45 @@
         }
     }
 
-    // Last on the page. The page colour fades out around the text, so the digits
-    // never run through it and no box edge shows. Below the link above (z-index 1).
-    &__disclaimer {
-        z-index: 0;
+    // Fades in, then solid, so the fixed chart never runs through the text.
+    &__footer {
+        position: relative;
+        z-index: 1;
         flex-shrink: 0;
-        align-self: center;
-        margin-top: 2.4rem;
-        margin-bottom: env(safe-area-inset-bottom);
-        background: rgb(14 14 14 / 92%);
-        box-shadow: 0 0 1.6rem 1.6rem rgb(14 14 14 / 92%);
-        color: #8793a1;
+        padding: 1.6rem 2rem calc(4rem + env(safe-area-inset-bottom));
+        background: linear-gradient(to bottom, transparent, #0e0e0e 1.6rem);
+        text-align: center;
+    }
+
+    &__footer-title {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.8rem;
+        margin: 0 0 0.8rem;
+        color: #f8fafc;
+        font-size: 1.6rem;
+        font-weight: 700;
+        line-height: 2.4rem;
+
+        svg {
+            width: 2rem;
+            height: 2rem;
+            fill: none;
+            stroke: #f59e0b;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+    }
+
+    &__disclaimer {
+        max-width: 78rem;
+        margin: 0 auto;
+        color: #94a3b8;
+        font-size: 1.3rem;
+        font-weight: 400;
+        line-height: 2.1rem;
     }
 }
 
@@ -358,8 +400,8 @@
 }
 
 @media (max-width: 480px) {
-    .landing-page {
-        padding: 3rem 1.6rem;
+    .landing-page__screen {
+        padding: 3rem 1.6rem 1.6rem;
     }
 
     .landing-page__ctas {

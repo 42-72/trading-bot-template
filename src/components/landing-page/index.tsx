@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { observer } from 'mobx-react-lite';
-import RiskDisclaimer from '@/components/risk-disclaimer';
+import { RISK_DISCLAIMER } from '@/constants/risk-disclaimer';
 import { useApiBase } from '@/hooks/useApiBase';
 import { useAuthActions } from '@/hooks/useAuthActions';
 import { useStore } from '@/hooks/useStore';
@@ -145,60 +145,74 @@ const LandingPage = observer(() => {
 
             <h1 className='landing-page__sr-title'>{localize('CharlesTraders — automated trading on Deriv')}</h1>
 
-            <div className='landing-page__content'>
-                <span className='landing-page__badge'>
-                    <Localize i18n_default_text='Powered by Deriv' />
-                </span>
+            <div className='landing-page__screen'>
+                <div className='landing-page__content'>
+                    <span className='landing-page__badge'>
+                        <Localize i18n_default_text='Powered by Deriv' />
+                    </span>
 
-                <div className='landing-page__wordmark brand-wordmark'>
-                    <span className='brand-wordmark__charles'>Charles</span>
-                    <span className='brand-wordmark__traders'>Traders</span>
-                </div>
-
-                <div className='landing-page__headline' aria-hidden='true'>
-                    <div className='landing-page__title'>
-                        {activePair.title.slice(0, typedLength)}
-                        <span className='landing-page__caret' />
+                    <div className='landing-page__wordmark brand-wordmark'>
+                        <span className='brand-wordmark__charles'>Charles</span>
+                        <span className='brand-wordmark__traders'>Traders</span>
                     </div>
-                    <p key={pairIndex} className='landing-page__description'>
-                        {activePair.description}
-                    </p>
-                </div>
 
-                <div className='landing-page__ctas'>
-                    <button
-                        type='button'
-                        className='landing-page__cta landing-page__cta--primary'
-                        onClick={handleSignup}
-                    >
-                        <Localize i18n_default_text='Sign up' />
-                    </button>
-                    <button
-                        type='button'
-                        className='landing-page__cta landing-page__cta--secondary'
-                        onClick={handleLogin}
-                    >
-                        <Localize i18n_default_text='Log in' />
-                    </button>
-                </div>
+                    <div className='landing-page__headline' aria-hidden='true'>
+                        <div className='landing-page__title'>
+                            {activePair.title.slice(0, typedLength)}
+                            <span className='landing-page__caret' />
+                        </div>
+                        <p key={pairIndex} className='landing-page__description'>
+                            {activePair.description}
+                        </p>
+                    </div>
 
-                <ul className='landing-page__facts'>
-                    {FACTS.map(fact => (
-                        <li
-                            key={fact.text}
-                            className={fact.isCaution ? 'landing-page__facts-item--caution' : undefined}
+                    <div className='landing-page__ctas'>
+                        <button
+                            type='button'
+                            className='landing-page__cta landing-page__cta--primary'
+                            onClick={handleSignup}
                         >
-                            {fact.text}
-                        </li>
-                    ))}
-                </ul>
+                            <Localize i18n_default_text='Sign up' />
+                        </button>
+                        <button
+                            type='button'
+                            className='landing-page__cta landing-page__cta--secondary'
+                            onClick={handleLogin}
+                        >
+                            <Localize i18n_default_text='Log in' />
+                        </button>
+                    </div>
+
+                    <ul className='landing-page__facts'>
+                        {FACTS.map(fact => (
+                            <li
+                                key={fact.text}
+                                className={fact.isCaution ? 'landing-page__facts-item--caution' : undefined}
+                            >
+                                {fact.text}
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+
+                <button type='button' className='landing-page__dismiss' onClick={handleDismiss}>
+                    <Localize i18n_default_text='Continue without an account' />
+                </button>
             </div>
 
-            <button type='button' className='landing-page__dismiss' onClick={handleDismiss}>
-                <Localize i18n_default_text='Continue without an account' />
-            </button>
-
-            <RiskDisclaimer className='landing-page__disclaimer' />
+            <footer className='landing-page__footer'>
+                <h2 className='landing-page__footer-title'>
+                    <svg viewBox='0 0 24 24' aria-hidden='true'>
+                        <path d='M12 3.5 22 20.5H2Z' />
+                        <path d='M12 10v5M12 17.6v.4' />
+                    </svg>
+                    <Localize i18n_default_text='Risk disclaimer' />
+                </h2>
+                {/* Deriv's exact words: never localized, and kept off the browser's own translation. */}
+                <p className='landing-page__disclaimer notranslate' lang='en' dir='ltr' translate='no'>
+                    {RISK_DISCLAIMER}
+                </p>
+            </footer>
         </div>
     );
 });

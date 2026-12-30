@@ -393,22 +393,17 @@
     --home-text: #94a3b8;
     --home-motto: #cdb983;
     --home-signature: #4ade80;
-    --home-disclaimer: #8793a1;
-    --home-disclaimer-bg: rgb(14 14 14 / 88%);
 
     position: relative; // above the backdrop
     container-type: inline-size;
     display: flex;
-    flex-direction: column;
     width: 100%;
     height: 100%;
     padding-block: 1.2rem 10.4rem;
     overflow-y: auto;
 
     @include desktop-screen {
-        // The disclaimer (1.6rem gap + three 1.8rem lines) sits in the 8.8rem kept
-        // clear under the cards, so it doesn't move them.
-        padding-block: 7.2rem 1.8rem;
+        padding-block: 7.2rem 8.8rem;
     }
 
     &__inner {
@@ -420,21 +415,6 @@
         // page, which is a 1920 laptop at 150% display scaling (300 by 300 on screen).
         @container (min-width: 820px) {
             max-width: min(105.2rem, 72%);
-        }
-    }
-
-    &__disclaimer {
-        flex-shrink: 0;
-        margin: 1.6rem auto 0;
-        // Fades the chart out behind the text, with no box edge. Reaches 1.2rem, less
-        // than the gap to the cards.
-        background: var(--home-disclaimer-bg);
-        box-shadow: 0 0 0.8rem 0.4rem var(--home-disclaimer-bg);
-        color: var(--home-disclaimer);
-
-        // Beside the AI button, which floats at the bottom right.
-        @include desktop-screen {
-            max-width: min(78rem, 100% - 12rem);
         }
     }
 }
@@ -453,8 +433,6 @@
     --home-text: var(--text-general);
     --home-motto: #7a6220;
     --home-signature: #15803d;
-    --home-disclaimer: #525b66;
-    --home-disclaimer-bg: rgb(255 255 255 / 88%);
 }
 
 // A short motto line: the cards are the focus.

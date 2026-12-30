@@ -34,13 +34,17 @@ describe('LandingPage', () => {
         expect(hideBootSplash).toHaveBeenCalledWith('landing page');
     });
 
-    it("shows Deriv's risk disclaimer word for word, last on the page", () => {
+    it("shows Deriv's risk disclaimer word for word, once, under its title in the footer", () => {
         const { container } = render(<LandingPage />);
-        const disclaimer = container.querySelector('.risk-disclaimer');
+        const footer = container.querySelector('footer');
+        const disclaimer = container.querySelector('.landing-page__disclaimer');
         expect(disclaimer?.textContent).toBe(DERIV_TEXT);
         expect(disclaimer).toHaveAttribute('translate', 'no');
-        expect(disclaimer?.previousElementSibling).toHaveTextContent('Continue without an account');
-        expect(container.querySelector('.landing-page')?.lastElementChild).toBe(disclaimer);
+        expect(footer).toContainElement(disclaimer as HTMLElement);
+        expect(screen.getByRole('heading', { name: 'Risk disclaimer' })).toBe(disclaimer?.previousElementSibling);
+        expect(screen.getAllByText('Risk disclaimer')).toHaveLength(1);
+        expect(container.querySelector('.landing-page')?.lastElementChild).toBe(footer);
+        expect(container.querySelector('.landing-page__screen')).not.toContainElement(footer);
     });
 
     it('draws the still market chart under the digits, hidden from screen readers', () => {
