@@ -264,7 +264,6 @@
         flex-shrink: 0;
         align-self: center;
         margin-top: 2.4rem;
-        margin-bottom: env(safe-area-inset-bottom);
         padding: 0.3rem 0.8rem;
         // Same backdrop approach as the badge: at narrow widths this link falls past
         // the vignette's transparent stop into clear rain (measured 2.52:1 at 381px,
@@ -281,6 +280,19 @@
         &:hover {
             color: #f8fafc;
         }
+    }
+
+    // Last on the page. The page colour fades out around the text, so the digits
+    // never run through it and no box edge shows. Below the link above (z-index 1).
+    &__disclaimer {
+        z-index: 0;
+        flex-shrink: 0;
+        align-self: center;
+        margin-top: 2.4rem;
+        margin-bottom: env(safe-area-inset-bottom);
+        background: rgb(14 14 14 / 92%);
+        box-shadow: 0 0 1.6rem 1.6rem rgb(14 14 14 / 92%);
+        color: #8793a1;
     }
 }
 

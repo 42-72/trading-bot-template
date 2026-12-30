@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { observer } from 'mobx-react-lite';
+import RiskDisclaimer from '@/components/risk-disclaimer';
 import { useApiBase } from '@/hooks/useApiBase';
 import { useAuthActions } from '@/hooks/useAuthActions';
 import { useStore } from '@/hooks/useStore';
@@ -196,6 +197,8 @@ const LandingPage = observer(() => {
             <button type='button' className='landing-page__dismiss' onClick={handleDismiss}>
                 <Localize i18n_default_text='Continue without an account' />
             </button>
+
+            <RiskDisclaimer className='landing-page__disclaimer' />
         </div>
     );
 });

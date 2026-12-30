@@ -245,6 +245,23 @@ export const clearCSRFToken = (): void => {
     sessionStorage.removeItem('oauth_csrf_token_timestamp');
 };
 
+/**
+ * The partner referral code (public, brand.config.json) as query parameters for a
+ * sign-up URL. Empty fields are left out; both utm fields together also need
+ * utm_medium=affiliate. https://developers.deriv.com/docs/intro/oauth
+ */
+export const getSignupReferralParams = (
+    referral: { t: string; utm_source?: string; utm_campaign?: string } = brandConfig.platform.signup_referral
+): string => {
+    const { t, utm_source, utm_campaign } = referral;
+    const params = new URLSearchParams();
+    if (t) params.set('t', t);
+    if (utm_source) params.set('utm_source', utm_source);
+    if (utm_campaign) params.set('utm_campaign', utm_campaign);
+    if (utm_source && utm_campaign) params.set('utm_medium', 'affiliate');
+    return params.toString();
+};
+
 export const generateOAuthURL = async (prompt?: string) => {
     try {
         // Use brand config for login URLs
@@ -281,6 +298,12 @@ export const generateOAuthURL = async (prompt?: string) => {
             // Optional: prompt parameter (e.g. 'registration' for signup flow)
             if (prompt) {
                 oauthUrl += `&prompt=${encodeURIComponent(prompt)}`;
+            }
+
+            // Sign up only: a log in must never carry the referral code
+            if (prompt === 'registration') {
+                const referral_params = getSignupReferralParams();
+                if (referral_params) oauthUrl += `&${referral_params}`;
             }
 
             // Optional: legacy app_id for routing users on the Legacy Deriv API platform

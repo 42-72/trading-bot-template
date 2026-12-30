@@ -1,6 +1,7 @@
 import React from 'react';
 import classNames from 'classnames';
 import { observer } from 'mobx-react-lite';
+import RiskDisclaimer from '@/components/risk-disclaimer';
 import { getSavedWorkspaces } from '@/external/bot-skeleton';
 import { useStore } from '@/hooks/useStore';
 import { useDevice } from '@deriv-com/ui';
@@ -45,6 +46,7 @@ const DashboardComponent = observer(() => {
                         <Motto />
                         <Cards is_mobile={!isDesktop} />
                     </div>
+                    <RiskDisclaimer className='dashboard-home__disclaimer' />
                 </div>
             </div>
         </div>

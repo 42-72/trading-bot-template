@@ -84,6 +84,11 @@
             "production": "https://auth.deriv.com/oauth2/",
             "staging": "https://staging-auth.deriv.com/oauth2/"
         },
+        "signup_referral": {
+            "t": "KVLSPLNDB6U5",
+            "utm_source": "",
+            "utm_campaign": ""
+        },
         "derivws": {
             "url": {
                 "staging": "https://staging-api.derivws.com/trading/v1/",

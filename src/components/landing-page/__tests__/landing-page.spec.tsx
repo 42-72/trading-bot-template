@@ -13,6 +13,10 @@ jest.mock('@/hooks/useAuthActions', () => ({
 jest.mock('../DigitRain', () => ({ __esModule: true, default: () => null }));
 jest.mock('@/utils/boot-splash', () => ({ hideBootSplash: jest.fn() }));
 
+// Typed out here on purpose: the wording must not change with the constant.
+const DERIV_TEXT =
+    'The products offered on the Deriv website are complex derivative products that carry a significant risk of potential loss. CFDs are complex instruments with a high risk of losing money rapidly due to leverage. You should consider whether you understand how these products work and whether you can afford to take the high risk of losing your money.';
+
 describe('LandingPage', () => {
     beforeEach(() => {
         localStorage.clear();
@@ -28,6 +32,15 @@ describe('LandingPage', () => {
         render(<LandingPage />);
         expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument();
         expect(hideBootSplash).toHaveBeenCalledWith('landing page');
+    });
+
+    it("shows Deriv's risk disclaimer word for word, last on the page", () => {
+        const { container } = render(<LandingPage />);
+        const disclaimer = container.querySelector('.risk-disclaimer');
+        expect(disclaimer?.textContent).toBe(DERIV_TEXT);
+        expect(disclaimer).toHaveAttribute('translate', 'no');
+        expect(disclaimer?.previousElementSibling).toHaveTextContent('Continue without an account');
+        expect(container.querySelector('.landing-page')?.lastElementChild).toBe(disclaimer);
     });
 
     it('draws the still market chart under the digits, hidden from screen readers', () => {

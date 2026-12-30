@@ -51,6 +51,10 @@ const setup = async () => {
     return store;
 };
 
+// Typed out here on purpose: the wording must not change with the constant.
+const DERIV_TEXT =
+    'The products offered on the Deriv website are complex derivative products that carry a significant risk of potential loss. CFDs are complex instruments with a high risk of losing money rapidly due to leverage. You should consider whether you understand how these products work and whether you can afford to take the high risk of losing your money.';
+
 describe('Dashboard home', () => {
     beforeEach(() => {
         mock_device.isDesktop = true;
@@ -65,6 +69,17 @@ describe('Dashboard home', () => {
         expect(screen.getByText('— Cench')).toBeInTheDocument();
         const { href } = document.getElementById('ct-motto-fonts') as HTMLLinkElement;
         expect(href).toContain('family=Barlow+Condensed:ital,wght@1,500&family=Mr+Dafoe&display=swap');
+    });
+
+    it("shows Deriv's risk disclaimer word for word, under the cards", async () => {
+        await setup();
+
+        const disclaimer = document.querySelector('.risk-disclaimer');
+        expect(disclaimer?.textContent).toBe(DERIV_TEXT);
+        expect(disclaimer).toHaveAttribute('translate', 'no');
+        expect(disclaimer?.previousElementSibling).toContainElement(
+            document.querySelector<HTMLElement>('.dashboard-cards')
+        );
     });
 
     it('draws the still market backdrop, hidden from screen readers', async () => {
